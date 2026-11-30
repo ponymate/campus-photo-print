@@ -1,0 +1,37 @@
+<view class="page">
+  <view class="eyebrow">校园相纸</view><view class="title">我的</view><view class="subtitle">查看订单，收好每一份回忆。</view>
+  <view class="error" wx:if="{{error}}">{{error}}</view>
+  <view class="card profile-card">
+    <image wx:if="{{avatarPath && scope === 'customer'}}" class="profile-avatar" src="{{avatarPath}}" mode="aspectFill" binderror="avatarError" />
+    <view wx:else class="profile-mark">留</view>
+    <view class="section-title">{{profile ? profile.nickname : '欢迎来逛逛'}}</view>
+    <view wx:if="{{profile}}" class="muted account-id">账号 {{profile.accountId}}</view>
+    <view wx:else class="muted">登录后，随时查看照片和订单进度。</view>
+    <view class="space"></view>
+    <button wx:if="{{scope !== 'customer'}}" bindtap="login">微信登录</button>
+    <button wx:else class="secondary" bindtap="orders">查看我的订单</button>
+    <button wx:if="{{scope === 'customer' && !editing}}" class="link edit-profile" bindtap="edit" disabled="{{loading}}">编辑资料</button>
+  </view>
+  <view wx:if="{{editing && scope === 'customer'}}" class="card profile-editor"><form bindsubmit="saveProfile">
+    <view class="section-title">个人资料</view>
+    <view class="muted">选一个喜欢的头像，写下你的昵称。都可以留空。</view>
+    <view class="avatar-picker-row">
+      <view class="avatar-frame"><button class="avatar-picker" open-type="chooseAvatar" bindchooseavatar="chooseAvatar" disabled="{{saving || avatarBusy}}" aria-label="选择头像">
+        <image wx:if="{{draftAvatarPath}}" class="avatar-preview" src="{{draftAvatarPath}}" mode="aspectFill" />
+        <view wx:else class="avatar-placeholder">同</view>
+      </button></view>
+      <view class="grow"><view class="strong">点击左侧选择头像</view><view class="muted">仅在保存后更新资料</view><button class="link mini reset-avatar" bindtap="defaultAvatar" disabled="{{saving}}">使用默认头像</button></view>
+    </view>
+    <label class="label" for="profile-nickname">昵称 · 选填</label>
+    <input id="profile-nickname" name="nickname" type="nickname" value="{{nicknameDraft}}" maxlength="32" placeholder="留空使用“校园同学”" bindinput="nicknameInput" bindnicknamereview="nicknameReviewed" disabled="{{saving}}" />
+    <view class="muted editor-hint">收件人和联系电话在下单时填写，与这里的资料分开保存。</view>
+    <view wx:if="{{avatarBusy}}" class="muted">正在读取所选头像…</view>
+    <view wx:if="{{saving && profileProgress > 0}}" class="muted">正在保存头像 {{profileProgress}}%</view>
+    <view class="actions"><button form-type="submit" loading="{{saving}}" disabled="{{saving || avatarBusy}}">保存资料</button><button class="secondary" bindtap="cancelEdit" disabled="{{saving}}">取消</button></view>
+  </form></view>
+  <view wx:if="{{profileMessage}}" class="profile-feedback">{{profileMessage}}</view>
+  <view class="muted">头像和昵称仅用于个人资料，不影响订单收件信息。</view>
+  <button wx:if="{{scope === 'customer'}}" class="link mini" bindtap="refresh" disabled="{{loading || saving}}">{{loading ? '正在读取资料…' : '刷新资料'}}</button>
+  <button wx:if="{{scope !== 'guest'}}" class="link" bindtap="logout">退出当前登录</button><button class="link contact-shop" bindtap="contactShop">联系店铺 · 微信沟通</button>
+  <view class="footer">校园相纸 · 留住这一刻</view>
+</view>

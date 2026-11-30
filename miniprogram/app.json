@@ -1,0 +1,25 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/compose/index",
+    "pages/orders/index",
+    "pages/detail/index",
+    "pages/admin/index",
+    "pages/settings/index",
+    "pages/login/index",
+    "pages/account/index",
+    "pages/merchant-login/index",
+    "pages/merchant-detail/index",
+    "pages/finance/index"
+  ],
+  "entryPagePath": "pages/home/index",
+  "window": {
+    "navigationBarTitleText": "校园相纸",
+    "navigationBarBackgroundColor": "#f7f8f4",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f7f8f4"
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

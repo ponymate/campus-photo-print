@@ -1,0 +1,15 @@
+<view class="page account-entry">
+  <view class="eyebrow">校园相纸</view>
+  <view class="entry-mark">留</view>
+  <view class="title">登录，继续打印。</view>
+  <view class="subtitle">收好你的照片订单，也留住每次期待。</view>
+  <view class="card">
+    <view class="section-title">微信登录</view>
+    <view>登录后即可上传照片、下单，随时查看进度。</view>
+    <view class="divider"></view><view class="muted">首次登录即可创建账号。头像、昵称可选填，不需要提供手机号。</view>
+    <view class="warning" wx:if="{{switching}}">继续后将切换当前登录，进入照片打印服务。</view>
+    <view class="error" wx:if="{{error}}">{{error}}</view><view class="space"></view>
+    <button bindtap="login" loading="{{busy}}" disabled="{{busy}}">微信登录</button>
+  </view>
+  <button class="link" bindtap="browse">暂不登录，继续浏览</button>
+</view>

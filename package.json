@@ -1,0 +1,19 @@
+{
+  "name": "campus-photo-print",
+  "version": "0.1.0",
+  "private": true,
+  "description": "校园照片打印小程序与云开发业务核心",
+  "scripts": {
+    "test": "node --test tests",
+    "dev": "node scripts/dev-server.js",
+    "check": "node scripts/check.js",
+    "cloud:prepare": "node scripts/prepare-cloud-package.js",
+    "sync": "node -e \"for(const f of ['domain','transfer-protocol'])require('fs').copyFileSync('cloudfunctions/shop/lib/'+f+'.js','miniprogram/utils/'+f+'.js')\""
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "devDependencies": {
+    "busboy": "^1.6.0"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "envId": "example-env",
+  "functionRoot": "./cloudfunctions",
+  "functions": [{
+    "name": "shop", "handler": "index.main", "runtime": "Nodejs20.19",
+    "timeout": 30, "memorySize": 256, "installDependency": true,
+    "ignore": ["node_modules/**"],
+    "envVariables": {
+      "APP_ENV": "development", "PAYMENT_MODE": "disabled",
+      "CONFIRMED_REJECT_FULL_REFUND": "true", "CONFIRMED_PAUSE_REFUND": "true",
+      "CONFIRMED_USER_FULL_REFUND": "true"
+    }
+  }]
+}

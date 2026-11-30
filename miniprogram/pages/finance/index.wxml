@@ -1,0 +1,18 @@
+<view class="page finance-page">
+  <view class="eyebrow">店铺账本</view><view class="title">每笔收支，都有记录。</view><view class="subtitle">按登记时间统计 · 北京时间</view>
+  <view class="finance-overview" wx:if="{{financeSummary}}">
+    <view class="finance-period"><view class="finance-heading">今日</view><view class="finance-net">¥{{financeSummary.today.netText}}</view><view class="finance-caption">净收款</view><view class="finance-breakdown"><view>实收 <text>¥{{financeSummary.today.incomeText}}</text></view><view>退款 <text>¥{{financeSummary.today.refundText}}</text></view></view></view>
+    <view class="finance-period month"><view class="finance-heading">本月</view><view class="finance-net">¥{{financeSummary.month.netText}}</view><view class="finance-caption">净收款</view><view class="finance-breakdown"><view>实收 <text>¥{{financeSummary.month.incomeText}}</text></view><view>退款 <text>¥{{financeSummary.month.refundText}}</text></view></view></view>
+  </view>
+  <view class="card finance-filter"><view class="row"><view class="section-title">查询明细</view><view class="finance-shortcuts"><button class="link mini" data-period="today" bindtap="period">今日</button><button class="link mini" data-period="month" bindtap="period">本月</button></view></view>
+    <view class="finance-dates"><picker mode="date" value="{{start}}" data-field="start" bindchange="date"><view class="date-label">开始日期</view><view>{{start}}</view></picker><text>至</text><picker mode="date" value="{{end}}" data-field="end" bindchange="date"><view class="date-label">结束日期</view><view>{{end}}</view></picker></view>
+    <button class="secondary" bindtap="query" loading="{{loading}}">查询收支</button>
+  </view>
+  <view class="error" wx:if="{{error}}">{{error}}</view>
+  <view wx:if="{{financeSummary}}" class="finance-selected"><view class="strong">{{appliedStart}} — {{appliedEnd}}</view><view class="muted">实收 ¥{{financeSummary.selected.incomeText}} · 退款 ¥{{financeSummary.selected.refundText}}</view><view class="strong">净收款 ¥{{financeSummary.selected.netText}}</view></view>
+  <view class="card finance-record" wx:for="{{financeRows}}" wx:key="key" data-id="{{item.orderId}}" bindtap="open"><view class="row"><view><text class="finance-type {{item.kind === 'refund' ? 'refund' : ''}}">{{item.typeText}}</text><text class="muted">订单应付 ¥{{item.orderTotalText}}</text></view><text class="finance-amount {{item.kind === 'refund' ? 'refund' : ''}}">{{item.kind === 'refund' ? '−' : '+'}}¥{{item.amountText}}</text></view><view class="finance-person">{{item.recipient}} · {{item.n}} 份打印</view><view class="row"><text class="muted">{{item.timeText}}</text><text class="chevron">查看订单 ›</text></view></view>
+  <view class="empty" wx:if="{{!loading && !error && financeSummary && !financeRows.length}}">这段时间还没有收支记录。</view>
+  <view class="muted" wx:if="{{loading}}">正在读取收支记录…</view>
+  <button wx:if="{{hasMore}}" class="secondary" bindtap="more" disabled="{{loading}}">加载更多</button>
+  <view class="help-note">仅统计已核实的收款和已完成的退款。净收款未扣除纸张、耗材等成本。</view>
+</view>

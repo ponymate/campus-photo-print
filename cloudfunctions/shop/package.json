@@ -1,0 +1,17 @@
+{
+  "name": "campus-photo-shop-function",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.js",
+  "dependencies": {
+    "@cloudbase/node-sdk": "3.17.2",
+    "lodash.set": "file:vendor/campus-photo-print-safe-set-1.0.0.tgz",
+    "sharp": "0.35.5",
+    "wx-server-sdk": "4.0.2"
+  },
+  "overrides": {
+    "axios": "0.34.0",
+    "lodash.unset": "4.18.0",
+    "lodash.set": "$lodash.set"
+  }
+}

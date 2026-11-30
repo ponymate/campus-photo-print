@@ -1,0 +1,15 @@
+<view class="page account-entry merchant-entry">
+  <view class="eyebrow">校园相纸</view>
+  <view class="entry-mark">印</view>
+  <view class="title">店铺工作台</view>
+  <view class="subtitle">核对每一张照片，做好每一次交付。</view>
+  <view class="card">
+    <view class="section-title">微信验证</view>
+    <view>请使用店铺已授权的微信账号。</view>
+    <view class="divider"></view><view class="muted">在这里处理订单、核对照片与安排交付。</view>
+    <view class="warning" wx:if="{{switching}}">验证通过后，将结束当前登录并进入工作台。</view>
+    <view class="error" wx:if="{{error}}">{{error}}</view><view class="space"></view>
+    <button bindtap="login" loading="{{busy}}" disabled="{{busy}}">验证微信，进入工作台</button>
+  </view>
+  <button class="link" bindtap="browse">返回首页</button>
+</view>

@@ -1,0 +1,9 @@
+{
+  "name": "@campus-photo-print/safe-set",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CloudBase lodash.set compatibility adapter using maintained lodash/set",
+  "main": "index.js",
+  "files": ["index.js"],
+  "dependencies": { "lodash": "4.18.1" }
+}

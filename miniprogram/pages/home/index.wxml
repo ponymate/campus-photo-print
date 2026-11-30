@@ -1,0 +1,9 @@
+<view class="page">
+  <view class="brand-row"><view class="brand"><text class="brand-dot"></text>校园相纸</view><text class="brand-note">CAMPUS PHOTO</text></view>
+  <view class="hero"><view class="eyebrow">把日常，留成一张照片</view><view class="title">这一刻，<view>值得印下来。</view></view><view class="subtitle">原图打印 · 一张也认真</view></view>
+  <view class="warning" wx:if="{{meta.mode === 'mock'}}">演示模式 · 不发生真实收款或退款</view><view class="error" wx:if="{{error}}">{{error}}</view>
+  <view class="card home-price"><view class="row"><view><view class="muted">照片打印</view><view class="money">¥{{priceText}}<text class="price-suffix">/ 张</text></view></view><text class="badge">不裁切原图</text></view><view class="divider"></view><view class="strong">{{offerText}}</view><view class="muted">配送费 ¥{{deliveryText}}，不参与满减</view></view>
+  <view class="card home-start"><view class="section-title">这次想印多少张？</view><view class="quantity-control"><button class="quantity-button" bindtap="stepN" data-delta="-1" disabled="{{n <= 1}}" aria-label="减少购买张数">−</button><input class="quantity-input" type="number" value="{{n}}" bindinput="changeN" aria-label="购买打印总张数"/><button class="quantity-button" bindtap="stepN" data-delta="1" aria-label="增加购买张数">＋</button></view><view class="muted">一张照片可印多份，合计等于购买张数即可。</view><view class="space"></view><button bindtap="start" disabled="{{!ready || !meta.price}}">选择照片，开始打印 →</button><view class="help-note">选好照片，再把回忆印出来。</view></view>
+  <view class="actions nav-actions"><button class="secondary" bindtap="orders">我的订单</button><button class="secondary" bindtap="account">个人中心</button></view>
+  <view class="service-steps"><view><text>01 / 选择</text>上传原图，分配份数</view><view><text>02 / 下单</text>付款后确认接单</view><view><text>03 / 交付</text>认真打印，送到手中</view></view><button class="link contact-shop" bindtap="contactShop">联系店铺 · 微信沟通</button><view class="footer" bindtap="brandTap">校园相纸 · 留住这一刻</view>
+</view>

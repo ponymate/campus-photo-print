@@ -1,0 +1,17 @@
+node_modules/
+.local/
+.env
+.env.*
+!.env.example
+project.private.config.json
+miniprogram/config.local.js
+coverage/
+*.pem
+*.key
+
+# Local previews and screenshots may contain account/order information.
+docs/screenshots/
+*.log
+*.p12
+*.pfx
+*.crt
